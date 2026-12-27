@@ -399,6 +399,10 @@ fi
 # ... and the image of the Wi-Fi DSP, from /vendor/firmware_mnt/image of the same Android into ../fw-wifi
 # (bsd/dev/hakios.wifi.c; 7.6 MB), with what the radio's firmware is sent once it runs: this phone's
 # board data and the regulatory database (image/qca6750 there; 60 and 24 KB)
+if [ -f ../fw-wifi/amss.bin ]; then
+	mkdir -p root/fw
+	install -m 0644 ../fw-wifi/amss.bin ../fw-wifi/m3.bin ../fw-wifi/bdwlan.elf ../fw-wifi/regdb.bin root/fw/
+fi
 if [ -f ../fw-wifi/wpss.mdt ]; then
 	mkdir -p root/fw
 	install -m 0644 ../fw-wifi/wpss.mdt ../fw-wifi/wpss.b0[2-9] root/fw/

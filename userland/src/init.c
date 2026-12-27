@@ -903,6 +903,7 @@ mount_writable(void)
 		 * /var/jb/Applications was "Unable to register", with nothing on the files even looked at.
 		 */
 		if (strcmp(jb, "/private/preboot/jb") == 0 && stat("/private/preboot/jb-rw", &st) == 0) {
+			unlink("/private/var/jb");
 			if (mount("ramfs", "/private/preboot/jb-rw", 0, NULL) == 0 &&
 			    symlink("/private/preboot/jb-rw/procursus", "/private/var/jb") == 0) {
 				to = "/private/preboot/jb-rw/procursus";
@@ -1223,7 +1224,10 @@ run_command(char *line)
 			}
 		}
 		if (flash_root_mode && strcmp(argv[1], "/sbin/launchd.ios") == 0) {
-			argv[1] = "/sbin/launchd";      /* the root is iOS's own volume: its launchd is that */
+			struct stat lst;
+			if (stat("/sbin/launchd.ios", &lst) != 0) {
+				argv[1] = "/sbin/launchd";      /* the root is iOS's own volume: its launchd is that */
+			}
 		}
 		execve(argv[1], argv + 1, envp);
 		printf("%s: %s\n", argv[1], strerror(errno));
