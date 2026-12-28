@@ -1824,7 +1824,7 @@ static int
 block_is_darwin(const efi_partition_info *info, const efi_block_io *bio, const struct loader_block_part *bp)
 {
 	static const efi_guid type = BLOCK_DARWIN_TYPE, uniq = BLOCK_DARWIN_UNIQ;
-	static const char name[] = "userdata";
+	static const char name[] = "hakios";
 	const char *why = NULL;
 
 	for (unsigned i = 0; i < sizeof(name); i++) {
